@@ -111,7 +111,7 @@ function getString(values: any, attr: string, scope?: string, locale?: string): 
 // (checked against the PIM option labels, 2026-07-31). Output is the
 // display-ready string the site renders verbatim.
 const BEAM_ANGLE_CODES: Record<string, string> = {
-  '180_140': '180° × 140°', '10_40': '10° × 40°', '10_65': '10° × 65°',
+  '180_140': '180° × 140°', '10_40': '10° × 40°', '10_60': '10° × 60°', '10_65': '10° × 65°',
   '15_30': '15° × 30°', '15_45': '15° × 45°', '5_30': '5° × 30°',
   '15_36': '15–36°', '18_31': '18–31°', '36_60': '36–60°', '7_3': '7.3°',
 }
