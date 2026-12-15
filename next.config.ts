@@ -70,7 +70,11 @@ const nextConfig: NextConfig = {
     // third-party embedding.
     // CSP in REPORT-ONLY mode (audit 2026-07-27): nothing is blocked yet;
     // violations beacon to /api/csp-report → `docker logs envo-website`.
-    // The site has no third-party scripts/embeds, so the policy is tight.
+    // The only third-party script is Google Analytics 4 (gtag.js, frontend
+    // only — see GoogleAnalytics.tsx); no third-party embeds, so the policy
+    // stays tight otherwise. GA4 needs googletagmanager.com for the script
+    // and the google-analytics.com / analytics.google.com hosts for its
+    // collect beacons (fetch/sendBeacon + image fallback).
     // 'unsafe-inline' script/style: Next App Router bootstraps with inline
     // scripts and React ships inline style attrs — a nonce pipeline can
     // tighten this later. The S3 host serves *_url_fallback product images
@@ -80,11 +84,11 @@ const nextConfig: NextConfig = {
     // invisible in local builds, caught by the live RO trial on day one.
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://wellforces-akeneo-pim.s3.ap-southeast-2.amazonaws.com",
+      "img-src 'self' data: https://wellforces-akeneo-pim.s3.ap-southeast-2.amazonaws.com https://www.google-analytics.com https://www.googletagmanager.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://cloudflareinsights.com",
+      "connect-src 'self' https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
       "media-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
