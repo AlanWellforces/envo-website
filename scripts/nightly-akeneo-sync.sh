@@ -21,7 +21,7 @@
 #   4. Live smoke tests — key pages must return 200 and look like themselves.
 #
 # Requires: Tailscale up, ~/.ssh/envo_deploy_ed25519 authorized on the box,
-# Akeneo creds in ~/Desktop/wellforces_automation/_shared/.env, node_modules
+# Akeneo creds in ~/Wellforces/_system/shared/.env, node_modules
 # installed in this checkout.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -32,7 +32,7 @@ SSH="ssh -i $KEY -o ConnectTimeout=15 -o BatchMode=yes"
 TUNNEL_PORT=15432
 SOCK="/tmp/envo-akeneo-sync-tunnel.sock"
 LOCK="/tmp/envo-akeneo-sync.lock"
-CREDS="$HOME/Desktop/wellforces_automation/_shared/.env"
+CREDS="$HOME/Wellforces/_system/shared/.env"
 SITE="https://envolighting.com"
 ALERT_TO="marketing@wellforces.com"
 
@@ -110,7 +110,7 @@ SYNC_RC=0
 SYNC_OUT="/tmp/envo-sync-out.log"
 PAYLOAD_DB_PUSH=false REVALIDATE_SECRET="" \
 DATABASE_URL="postgresql://$PGUSER:$PGPW@127.0.0.1:$TUNNEL_PORT/$PGDB" \
-  npx tsx --tsconfig tsconfig.json scripts/akeneo-sync.ts 2>&1 | tee "$SYNC_OUT" || SYNC_RC=$?
+  npx tsx --tsconfig tsconfig.json scripts/akeneo-sync.ts "$@" 2>&1 | tee "$SYNC_OUT" || SYNC_RC=$?
 CHANGED=$(grep -o '::changed=[0-9]*::' "$SYNC_OUT" | grep -o '[0-9]*' || echo "")
 
 if [ "$SYNC_RC" -eq 2 ]; then
