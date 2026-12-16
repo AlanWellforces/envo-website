@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import '../globals.css'
 import { PageViewBeacon } from '@/components/analytics/PageViewBeacon'
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 import { AttributionCapture } from '@/components/analytics/AttributionCapture'
 import { Sidebar } from '@/components/layout/sidebar'
 import { RegionProvider } from '@/components/region/RegionProvider'
@@ -65,6 +66,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <JsonLd data={organizationLd()} />
         <PageViewBeacon />
+        <GoogleAnalytics />
         <AttributionCapture />
         <RegionProvider>
           {/* Region/channel banner hidden for now (user 2026-07-08) — the
